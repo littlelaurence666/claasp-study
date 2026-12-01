@@ -1,4 +1,4 @@
-@font-face{font-family:StudySong;src:url("./study-song.ttf");font-weight:600;font-display:swap}@font-face{font-family:StudyGaramond;src:url("./study-garamond.ttf");font-weight:500;font-display:swap}
+@font-face{font-family:StudySong;src:url("../assets/fonts/study-song.ttf");font-weight:600;font-display:swap}@font-face{font-family:StudyGaramond;src:url("../assets/fonts/study-garamond.ttf");font-weight:500;font-display:swap}
 :root{--art-ink:#534d42;--art-accent:#a75f43;--art-wash:#f6efe3;--art-soft:#ddd9c4;--ink:var(--art-ink);--muted:#736d66;--teal:var(--art-ink);--coral:var(--art-accent);--canvas:var(--art-wash);--paper:#fffcf5;--cream:var(--art-soft);--line:color-mix(in srgb,var(--art-accent) 24%,#fff9eb);--line-strong:color-mix(in srgb,var(--art-accent) 52%,#fff9eb);--header-height:64px;--sidebar-width:216px;--serif:StudySong,"Noto Serif SC",SimSun,serif;--display:StudyGaramond,Georgia,serif;--shadow:0 8px 28px #6b57300b}
 body{background:var(--art-wash);color:var(--art-ink);transition:background .4s,color .3s;isolation:isolate}h1,h2,h3{font-family:var(--serif);font-weight:600}.micro-label{letter-spacing:.14em}button,a,summary,select{touch-action:manipulation}button,a{transition:color .18s,background-color .2s,border-color .2s,box-shadow .2s,transform .18s}button:active,.button:active{transform:translateY(1px)}:focus-visible{outline:2px solid var(--art-accent);outline-offset:5px}
 #art-world{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--art-wash)}
@@ -132,7 +132,6 @@ input,select{accent-color:var(--art-accent)}input:focus,select:focus{border-colo
 .lesson-code .button{font-family:inherit;font-size:11px;padding:5px 12px;min-height:32px}
 .outline-table thead th{background:var(--art-soft)}.outline-table td,.outline-table th{border-color:var(--line)}
 .lesson-flow-node{background:var(--art-wash);border-color:var(--line-strong);border-radius:18px 3px}
-.original-outline{background:#fffcf1ed;border:1px solid var(--line-strong);border-radius:24px 3px}
 dialog{border:1px solid var(--art-accent);border-radius:38px 5px;background:var(--art-wash);box-shadow:0 20px 90px #27362f44}
 dialog::backdrop{background:#30433e66;backdrop-filter:blur(6px)}
 .dialog-card{background:var(--art-wash)}.dialog-heading h2{font-family:var(--serif)}.result-row{border-radius:18px 3px}.result-row:hover{background:var(--art-soft)}

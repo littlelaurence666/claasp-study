@@ -481,23 +481,6 @@
     </section>`;
   }
 
-  function emphasis(value) {
-    return value.split("**").map((part,index) => index % 2 ? `<strong>${rich(part)}</strong>` : rich(part)).join("");
-  }
-
-  function originalOutline(body) {
-    return body.split(/\n\s*\n/).map(block => {
-      const lines = block.split("\n");
-      if (lines.every(line => /^- /.test(line))) {
-        return `<ul>${lines.map(line => `<li>${emphasis(line.slice(2))}</li>`).join("")}</ul>`;
-      }
-      if (lines.every(line => /^\d+\. /.test(line))) {
-        return `<ol>${lines.map(line => `<li>${emphasis(line.replace(/^\d+\. /,""))}</li>`).join("")}</ol>`;
-      }
-      return `<p>${lines.map(emphasis).join("<br>")}</p>`;
-    }).join("");
-  }
-
   function chapterChecks(chapter) {
     return `<section class="study-block" id="checks">
       <div class="block-heading"><div><span class="micro-label">CHAPTER REVIEW</span><h2>章末检查</h2></div></div>
@@ -517,7 +500,7 @@
     return `<aside class="chapter-rail" aria-label="本章目录">
       <span class="micro-label">本章目录</span>
       <ol>${chapter.sections.map(part => section(part.id,part.title)).join("")}
-      ${section("checks","章末检查")}${section("original","原稿对照")}</ol>
+      ${section("checks","章末检查")}</ol>
       <span class="micro-label">前置章节</span>
       <ul class="prerequisites">${chapter.needs.length ? chapter.needs.map(id => `<li>${chapterLink(id)}</li>`).join("") : "<li>可直接开始</li>"}</ul>
       <a class="text-link" href="#/sources">核查资料与版本 ${icon("external",14)}</a>
@@ -534,16 +517,12 @@
             <div class="chapter-header-meta"><span class="micro-label">CHAPTER ${chapter.id}</span><span class="status-badge">${tag} 研习</span></div>
             <h1>${rich(chapter.title)}</h1><p>${rich(chapter.intro)}</p><p class="chapter-question">${rich(lessons[chapter.id].question)}</p>
             <div class="mobile-contents"><details><summary>本章目录与前置章节</summary>${chapterRail(chapter)}</details></div>
-            <div class="chapter-header-fields"><a href="#/sources">版本与来源</a><a href="${chapterHref(chapter.id,"original")}">原稿对照 ${icon("arrow",14)}</a></div>
+            <div class="chapter-header-fields"><a href="#/sources">版本与来源</a></div>
             ${termSlot()}
           </header>
           ${chapter.id === "20" ? `<div class="route-grid map-routes">${routes.map(routeCard).join("")}</div>` : ""}
           ${chapter.sections.map((section,index) => renderSection(chapter,section,index)).join("")}
           ${chapterChecks(chapter)}
-          <details id="original" class="original-outline">
-            <summary><span>原稿对照</span><small>逐项保留本章研究提纲</small>${icon("chevron",18)}</summary>
-            ${termScope(originalOutline(chapter.body),"original-text")}
-          </details>
           ${chapterFooter(chapter)}
         </article>
         ${chapterRail(chapter)}
@@ -558,7 +537,7 @@
     chapter,
     names:[chapter.id, String(Number(chapter.id)), "第" + Number(chapter.id) + "章", chapter.title, chapter.short].map(normalized),
     text:normalized([
-      chapter.intro, chapter.body, lessons[chapter.id].question,
+      chapter.intro, lessons[chapter.id].question,
       ...chapter.sections.flatMap(part => [part.title,...part.topics]),
       ...Object.values(lessons[chapter.id].sections).flatMap(section =>
         section.blocks.filter(block => block[0] === "p").map(block => block[1])),
@@ -620,18 +599,6 @@
         <div class="block-heading"><div><span class="micro-label">VERSION TRACK</span><h2>版本核查入口</h2></div></div>
         <div class="version-grid"><div><span>GitHub 发布记录</span><strong>v3.2.0</strong><small>源码提交 <code>${commit.slice(0,12)}</code></small></div><div><span>已查文档标题</span><strong>v3.1.0</strong><small>文档目录与接口导航</small></div></div>
         <p>站内有限枚举是教学结果。依赖 SageMath、求解器、TensorFlow 或外部统计程序的完整实验片段标有执行状态。</p>
-        ${termSlot()}
-      </section>
-      <section class="study-block source-section" data-terms>
-        <div class="block-heading"><div><span class="micro-label">AUTHORING NOTES</span><h2>原稿的写作与核查要求</h2></div></div>
-        ${topicList([
-          "目标覆盖设计与架构、算法与分析支持、数学和实现、源码阅读、基础及神经实验、能力边界与扩展、完整研究链。",
-          "首次出现术语时交代定义、作用和直觉，公式区保留变量、假设及推导。逐步展开直观问题、传统难点、CLAASP 方案、实现、输入输出和完整代码。",
-          "调查 README、源码目录、安装依赖、文档与 API、原始论文和可核实后续研究，比较版本差异，并核对类和方法签名。",
-          "区分数学理论、软件实现与科研结论。能力分为官方可用、有条件支持、实验性、论文提及、扩展设想与未核实。",
-          "案例标明真实实验、官方示例或假设性演示，记录执行状态、版本、参数与来源。区分路径搜索、统计表现与攻击证据。",
-          "按资料与源码调查、目录和覆盖矩阵、章节讲解、知识地图与科研应用的顺序推进。"
-        ])}
         <p><a class="text-link" href="${chapterHref("13","coverage")}">功能覆盖矩阵 ${icon("arrow",16)}</a></p>
         ${termSlot()}
       </section>
