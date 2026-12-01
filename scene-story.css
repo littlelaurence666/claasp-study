@@ -1,0 +1,13 @@
+/* Painted-layer transition: the scene itself moves, not a page-cover wipe. */
+.scene-story{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:hidden}
+#art-world[data-story-active]>.world-image{visibility:hidden}
+#art-world[data-story-active]>.world-lines{display:none}
+#art-world[data-story-active]>.world-veil{opacity:.07}
+.scene-story image{pointer-events:none}
+body.art-quiet .scene-story{opacity:.04}
+@media(prefers-reduced-motion:reduce){.scene-story *{animation:none!important;transition:none!important}}
+
+.scene-story [data-flower]{filter:none}
+#art-world[data-story-phase="exit"] .scene-story [data-flower-state="leaving"]{filter:saturate(.3) sepia(.25)}
+#art-world[data-story-phase="enter"] .scene-story [data-flower-state="entering"]{filter:none}
+.scene-story [data-flower],.scene-story .story-old-person,.scene-story .story-new-person,.scene-story .story-sun{will-change:transform,opacity}
